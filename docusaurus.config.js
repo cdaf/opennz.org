@@ -125,6 +125,17 @@ const config = {
               },
             ],
           },
+          {
+            title: 'Blog',
+            items: [
+              {
+                label: 'Session Transfer',
+                // static page under static/blog, bypassing the client-side router
+                href: 'pathname:///blog/session-transfer.html',
+                target: '_self',
+              },
+            ],
+          },
         ],
         copyright: `Copyright © ${new Date().getFullYear()} OpenNZ. Built with Docusaurus.`,
       },
