@@ -57,6 +57,8 @@ h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
 ul { padding-left: 1.25rem; }
 li { margin: .3rem 0; }
 code { font-size: .9em; background: var(--card); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 1rem; overflow-x: auto; font-size: .85rem; line-height: 1.5; }
+pre code { background: none; padding: 0; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin: 1.5rem 0; }
 .stat { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: .9rem 1rem; }
 .stat b { display: block; font-size: 1.6rem; line-height: 1.2; color: var(--accent); }
@@ -92,13 +94,6 @@ footer.site { border-top: 1px solid var(--rule); color: var(--muted); font-size:
 
   <h2>Executive summary</h2>
   <p>Session Transfer is a small, git-backed mechanism that sits behind the AI coding clients an engineer already uses. When a session starts, it loads the right rules, skills, tool connections and recent context for the solution being worked on. When the session ends, it saves what was learned, removes secrets, and pushes it back to a central repository. The next session, on any machine and in any supported client, picks up where the last one stopped.</p>
-
-  <div class="stats">
-    <div class="stat"><b>3</b><span>agentic clients: Claude Code, GitHub Copilot CLI, OpenCode</span></div>
-    <div class="stat"><b>2</b><span>operating systems with native scripts: Linux and Windows</span></div>
-    <div class="stat"><b>7</b><span>solution workspaces under management</span></div>
-    <div class="stat"><b>~270</b><span>versioned changes in the first four weeks</span></div>
-  </div>
 
   <h3>Outcomes</h3>
   <ul>
@@ -136,6 +131,25 @@ footer.site { border-top: 1px solid var(--rule); color: var(--muted); font-size:
     <li>Scrub secrets from everything about to be committed.</li>
     <li>Commit with a roll-up (changes since open, work items touched) and push in the background.</li>
   </ol>
+
+  <h2>Example layout</h2>
+  <p>The central repository separates what is shared by everyone from what belongs to one client or one solution. The names below are illustrative.</p>
+<pre><code>session-transfer/
+├── hooks/                    # session start and end scripts (bash and PowerShell)
+├── shared/
+│   ├── instructions/         # user-wide rules, synced to every client
+│   ├── skills/               # skills available in every solution
+│   └── mcp-config.json       # one tool (MCP) catalogue for all clients
+├── claude/                   # Claude Code profile (settings, agents, commands)
+├── copilot/                  # GitHub Copilot CLI profile
+├── opencode/                 # OpenCode profile and plugin
+└── solutions/
+    └── &lt;solution-name&gt;/
+        ├── solution.json     # repositories and tool usage for this solution
+        ├── instructions.md   # solution-specific rules
+        ├── skills/           # solution-level skills
+        └── sessions/
+            └── &lt;session-id&gt;/ # plan, checkpoints and notes (secrets scrubbed)</code></pre>
 
   <h2>Key design choices</h2>
 
