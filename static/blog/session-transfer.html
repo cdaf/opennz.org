@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session Transfer | OpenNZ Blog</title>
+<meta name="description" content="Executive summary of Session Transfer: portable, governed AI coding sessions across machines, operating systems and agentic clients.">
+<link rel="icon" href="/img/favicon.ico">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1c1e21;
+  --muted: #606770;
+  --accent: #2e8555;
+  --accent-soft: #e8f4ee;
+  --rule: #e3e6ea;
+  --card: #f6f8fa;
+  --header: #303846;
+  --header-fg: #ebedf0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1b1d;
+    --fg: #e3e3e3;
+    --muted: #a8adb4;
+    --accent: #25c2a0;
+    --accent-soft: #1f3a33;
+    --rule: #33363b;
+    --card: #242526;
+    --header: #242526;
+    --header-fg: #e3e3e3;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--accent); }
+header.site {
+  background: var(--header);
+  color: var(--header-fg);
+  padding: .75rem 1rem;
+}
+header.site .inner, main, footer.site .inner { max-width: 46rem; margin: 0 auto; }
+header.site a { color: var(--header-fg); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: .5rem; }
+header.site img { height: 2rem; }
+main { padding: 2.5rem 1rem 3rem; }
+.kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; margin: 0; }
+h1 { font-size: 2.3rem; line-height: 1.2; margin: .4rem 0 .6rem; }
+.meta { color: var(--muted); font-size: .9rem; margin: 0 0 2rem; }
+.lede { font-size: 1.2rem; color: var(--fg); border-left: 4px solid var(--accent); padding: .25rem 0 .25rem 1rem; margin: 0 0 2rem; }
+h2 { font-size: 1.5rem; margin: 2.5rem 0 .75rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+ul { padding-left: 1.25rem; }
+li { margin: .3rem 0; }
+code { font-size: .9em; background: var(--card); padding: .1em .35em; border-radius: 4px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin: 1.5rem 0; }
+.stat { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: .9rem 1rem; }
+.stat b { display: block; font-size: 1.6rem; line-height: 1.2; color: var(--accent); }
+.stat span { font-size: .85rem; color: var(--muted); }
+.flow { list-style: none; padding: 0; counter-reset: step; }
+.flow li { counter-increment: step; position: relative; padding: .6rem .9rem .6rem 3rem; margin: .5rem 0; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; }
+.flow li::before { content: counter(step); position: absolute; left: .9rem; top: .6rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 700; font-size: .85rem; text-align: center; line-height: 1.5rem; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+.callout p { margin: 0; }
+footer.site { border-top: 1px solid var(--rule); color: var(--muted); font-size: .85rem; padding: 1.5rem 1rem 2.5rem; }
+@media (max-width: 480px) {
+  h1 { font-size: 1.8rem; }
+  .lede { font-size: 1.05rem; }
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="inner"><a href="/"><img src="/img/logo.png" alt="">OpenNZ</a></div>
+</header>
+
+<main>
+<article>
+  <p class="kicker">Blog · AI-assisted engineering</p>
+  <h1>Session Transfer: AI coding sessions that follow you</h1>
+  <p class="meta">December 2026 · 8 minute read</p>
+
+  <p class="lede">AI coding agents are productive inside one session on one machine. Session Transfer makes that context portable, consistent and auditable across machines, operating systems and agentic clients. Every change stays tied to a governed work item.</p>
+
+  <h2>Executive summary</h2>
+  <p>Session Transfer is a small, git-backed mechanism that sits behind the AI coding clients an engineer already uses. When a session starts, it loads the right rules, skills, tool connections and recent context for the solution being worked on. When the session ends, it saves what was learned, removes secrets, and pushes it back to a central repository. The next session, on any machine and in any supported client, picks up where the last one stopped.</p>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>agentic clients: Claude Code, GitHub Copilot CLI, OpenCode</span></div>
+    <div class="stat"><b>2</b><span>operating systems with native scripts: Linux and Windows</span></div>
+    <div class="stat"><b>7</b><span>solution workspaces under management</span></div>
+    <div class="stat"><b>~270</b><span>versioned changes in the first four weeks</span></div>
+  </div>
+
+  <h3>Outcomes</h3>
+  <ul>
+    <li><strong>Continuity:</strong> work started on a laptop carries on from a desktop or a cloud VM without re-explaining the context.</li>
+    <li><strong>Consistency:</strong> every client follows the same rules and skills, so the behaviour does not depend on which tool was opened.</li>
+    <li><strong>Governance:</strong> each change is tied to a work item. The conversation that produced it is recorded word for word, with sensitive values masked.</li>
+    <li><strong>Resilience:</strong> configuration, skills and session notes are versioned in git, so they are backed up and recoverable.</li>
+  </ul>
+
+  <h2>The problem</h2>
+  <p>Agentic coding tools keep their memory, instructions and tool connections in per-user profile folders on one machine. That causes three problems as soon as an engineer uses more than one machine or more than one client:</p>
+  <ul>
+    <li>Context is lost between sessions, and every new session starts from zero.</li>
+    <li>Rules and skills drift between clients and machines, so agents behave inconsistently.</li>
+    <li>Nothing links the agent's work to the organisation's change process, so it is hard to see who asked for what and why.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <p>Each client runs a lifecycle hook at session start and session end. The hooks are thin: a bash script for Linux and a PowerShell script for Windows, with the same behaviour and shared Python helpers.</p>
+
+  <h3>Session start</h3>
+  <ol class="flow">
+    <li>Bring the central repository up to date safely: locked, rebased with autostash, never left mid-merge.</li>
+    <li>Restore the client profiles, user-wide rules and shared skills.</li>
+    <li>Register tool (MCP) servers at user level in each client.</li>
+    <li>Detect the solution from the working directory and load its skills.</li>
+    <li>Inject the solution's context and its two most recent checkpoint notes into the new session.</li>
+  </ol>
+
+  <h3>Session end</h3>
+  <ol class="flow">
+    <li>Write back only the skills that were actually edited, so a stale copy never overwrites a newer one.</li>
+    <li>Save the session's plan, checkpoints and notes under the solution.</li>
+    <li>Save client profiles with a three-way check: the side that changed wins, and a local edit is never silently lost.</li>
+    <li>Scrub secrets from everything about to be committed.</li>
+    <li>Commit with a roll-up (changes since open, work items touched) and push in the background.</li>
+  </ol>
+
+  <h2>Key design choices</h2>
+
+  <h3>Solution workspaces</h3>
+  <p>A solution workspace is a plain folder that holds the repositories that make up one solution. Skills live at two levels: component skills in each repository, and solution skills in the central store. The workspace folder is not itself under version control, so Session Transfer gives the solution level a versioned, portable home.</p>
+
+  <h3>One tool catalogue, no credentials</h3>
+  <p>MCP servers (work tracking, source control, documentation, Microsoft 365) are defined once and registered at user level in every client. How a solution uses a server is recorded in that solution's own file, not in the server definition. Credentials never enter the repository: each machine signs in once, and helper launchers get short-lived tokens from the platform's own sign-in rather than personal access tokens.</p>
+
+  <h3>Multi-client by default</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Client</th><th>Integration</th></tr></thead>
+    <tbody>
+      <tr><td>GitHub Copilot CLI</td><td>Native session start and end command hooks.</td></tr>
+      <tr><td>Claude Code</td><td>Settings hooks with an adapter that returns context in Claude's format and detaches the export at shutdown.</td></tr>
+      <tr><td>OpenCode</td><td>A global plugin that runs the same hooks and injects context into the system prompt.</td></tr>
+      <tr><td>Anything else</td><td>Reads the solution and rules files from the repository directly.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Deletions propagate safely</h3>
+  <p>The repository is the source of truth, so removing or moving a skill or profile file propagates to every machine. A local copy is only removed if it is unchanged, and it is backed up first.</p>
+
+  <h2>Governance built in</h2>
+  <p>The rules that travel with each session do more than configure tools. They turn the agent into a participant in the delivery process:</p>
+  <ul>
+    <li><strong>Work item as source of truth.</strong> A change starts from a named work item. Branches and commits reference it, and its state moves from New to Active to Resolved as the agent works. Mirrors in other trackers are kept in sync.</li>
+    <li><strong>Verbatim audit trail.</strong> Every prompt, every question the agent asks, every answer and every subagent brief is posted word for word to the work item's discussion. The only alteration allowed is masking potentially sensitive values: credentials, tokens and personal data.</li>
+    <li><strong>Blocked means handed back.</strong> When the agent needs a sign-in, an approval or a decision, it marks the item Blocked and assigns it to the human with the exact steps required. It never quietly stalls.</li>
+    <li><strong>Change record.</strong> Each resolved item carries a plain-language record of what changed and why. Pull requests carry the verification evidence.</li>
+    <li><strong>Story close news.</strong> When a user story is closed, a news article summarising the story and all its tasks is published to the organisation's intranet.</li>
+  </ul>
+
+  <div class="callout"><p>Governance is applied by the same mechanism that makes sessions portable. The rules arrive with the context, so every client and every machine follows the same process without extra set-up.</p></div>
+
+  <h2>Private, keyless LLM option</h2>
+  <p>For OpenCode, the project includes infrastructure-as-code for a private model deployment on Microsoft Foundry, with cost-effective GPT-5 mini as the default and smaller models for lightweight tasks. API keys are disabled on the resource. A small local proxy adds a fresh Entra ID token to each request, so the client needs no stored secret and the engineer just launches the tool.</p>
+
+  <h2>Lessons learned</h2>
+  <ul>
+    <li><strong>Keep hooks thin and native.</strong> One bash and one PowerShell script per hook, backed by shared Python, held up better than wrapping one platform's tooling on the other.</li>
+    <li><strong>Make exports idempotent and detached.</strong> Clients give shutdown hooks little time, so the export runs in the background and tolerates being interrupted.</li>
+    <li><strong>Three-way merges beat last-writer-wins.</strong> Recording what was synced last lets the mechanism tell a deliberate deletion from a missing file.</li>
+    <li><strong>Treat context as data, not instructions.</strong> Notes from earlier sessions are injected as background, and clients are told so, which limits accidental or hostile instruction carry-over.</li>
+    <li><strong>Mask by default.</strong> A full audit trail is only acceptable if it cannot leak a secret. When in doubt, mask the value.</li>
+  </ul>
+
+  <h2>What's next</h2>
+  <ul>
+    <li>Load solution skills directly into every client's native skills folder, not only the shared one.</li>
+    <li>Extend per-solution tool selection to account-level connectors.</li>
+    <li>Report sessions against work items, to show where AI-assisted effort goes.</li>
+  </ul>
+</article>
+</main>
+
+<footer class="site">
+  <div class="inner">Copyright © 2026 OpenNZ. <a href="/">Back to opennz.org</a></div>
+</footer>
+</body>
+</html>
