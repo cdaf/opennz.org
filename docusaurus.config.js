@@ -129,6 +129,11 @@ const config = {
             title: 'Blog',
             items: [
               {
+                label: 'Manual to Agentic Workflow',
+                href: 'pathname:///blog/manual-to-agentic-workflow.html',
+                target: '_self',
+              },
+              {
                 label: 'Session Transfer',
                 // static page under static/blog, bypassing the client-side router
                 href: 'pathname:///blog/session-transfer.html',
